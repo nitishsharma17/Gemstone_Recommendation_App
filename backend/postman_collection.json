@@ -1,0 +1,61 @@
+{
+  "info": {
+    "name": "Gemstone Advisor API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Signup",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"name\": \"John Doe\", \"email\": \"john@example.com\", \"password\": \"password123\" }" },
+            "url": { "raw": "http://localhost:5000/api/auth/signup", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","signup"] }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"email\": \"john@example.com\", \"password\": \"password123\" }" },
+            "url": { "raw": "http://localhost:5000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","login"] }
+          }
+        },
+        {
+          "name": "Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer YOUR_TOKEN" }],
+            "url": { "raw": "http://localhost:5000/api/auth/profile", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","auth","profile"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recommendations",
+      "item": [
+        {
+          "name": "Get Recommendation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"name\": \"Alice\", \"zodiac\": \"Leo\", \"birth_date\": \"1990-08-15\", \"birth_time\": \"10:30\", \"birth_place\": \"New York\" }" },
+            "url": { "raw": "http://localhost:5000/api/recommend", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","recommend"] }
+          }
+        },
+        {
+          "name": "History",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer YOUR_TOKEN" }],
+            "url": { "raw": "http://localhost:5000/api/recommend/history", "protocol": "http", "host": ["localhost"], "port": "5000", "path": ["api","recommend","history"] }
+          }
+        }
+      ]
+    }
+  ]
+}
